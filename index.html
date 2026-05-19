@@ -1,0 +1,1009 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>AC &gt; DC — The Electric Theory of Reality</title>
+
+<!-- OG / Twitter -->
+<meta property="og:title" content="AC > DC — The Electric Theory of Reality" />
+<meta property="og:description" content="Why the light is winning — and why COVID was the inflection point. Find your resonance." />
+<meta name="twitter:card" content="summary_large_image" />
+
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="https://cdn.jsdelivr.net/npm/html-to-image@1.11.11/dist/html-to-image.min.js"></script>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+
+<style>
+  :root {
+    --bg: #07070C;
+    --bg-card: #0E0E18;
+    --line: #1A1A28;
+    --amber: #FFB347;   /* DC / dark / past */
+    --amber-glow: rgba(255,179,71,0.35);
+    --cyan: #00E5FF;    /* AC / light / future */
+    --cyan-glow: rgba(0,229,255,0.35);
+    --white: #F2F2F5;
+    --dim: #6E6E80;
+  }
+  html, body {
+    background: var(--bg);
+    color: var(--white);
+    font-family: 'Space Grotesk', sans-serif;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+  .font-serif { font-family: 'Instrument Serif', serif; }
+  .font-mono { font-family: 'JetBrains Mono', monospace; }
+
+  /* Subtle grid backdrop */
+  .grid-bg {
+    background-image:
+      linear-gradient(rgba(0,229,255,0.04) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(0,229,255,0.04) 1px, transparent 1px);
+    background-size: 60px 60px;
+  }
+
+  .glow-cyan { box-shadow: 0 0 40px var(--cyan-glow), 0 0 80px rgba(0,229,255,0.12); }
+  .glow-amber { box-shadow: 0 0 40px var(--amber-glow); }
+  .text-glow-cyan { text-shadow: 0 0 18px rgba(0,229,255,0.55); }
+  .text-glow-amber { text-shadow: 0 0 18px rgba(255,179,71,0.55); }
+
+  /* Section reveal */
+  .reveal { opacity: 0; transform: translateY(24px); transition: all 0.9s cubic-bezier(.2,.7,.2,1); }
+  .reveal.in  { opacity: 1; transform: translateY(0); }
+
+  /* Quiz option */
+  .opt {
+    border: 1px solid var(--line);
+    background: var(--bg-card);
+    transition: all 0.2s ease;
+  }
+  .opt:hover { border-color: var(--cyan); transform: translateY(-2px); }
+  .opt.sel {
+    border-color: var(--cyan);
+    background: linear-gradient(180deg, rgba(0,229,255,0.08), rgba(0,229,255,0.02));
+    box-shadow: 0 0 0 1px var(--cyan), 0 0 30px var(--cyan-glow);
+  }
+
+  /* CTA button */
+  .cta {
+    background: linear-gradient(180deg, #00E5FF 0%, #00B8D4 100%);
+    color: #001218;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    box-shadow: 0 0 0 1px rgba(255,255,255,0.1) inset, 0 12px 40px rgba(0,229,255,0.25);
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+  }
+  .cta:hover { transform: translateY(-2px); box-shadow: 0 0 0 1px rgba(255,255,255,0.2) inset, 0 16px 50px rgba(0,229,255,0.4); }
+  .cta:active { transform: translateY(0); }
+
+  /* Loading spinner */
+  @keyframes ringSpin { to { transform: rotate(360deg); } }
+  .ring {
+    width: 56px; height: 56px;
+    border: 2px solid rgba(0,229,255,0.15);
+    border-top-color: var(--cyan);
+    border-radius: 50%;
+    animation: ringSpin 0.9s linear infinite;
+  }
+
+  @keyframes pulseDot {
+    0%, 100% { opacity: 0.3; transform: scale(1); }
+    50% { opacity: 1; transform: scale(1.4); }
+  }
+  .pulse-dot { animation: pulseDot 1.6s ease-in-out infinite; }
+
+  /* Hide share card from view but allow capture */
+  .offscreen { position: absolute; left: -10000px; top: 0; }
+
+  /* Progress bar */
+  .prog-track { background: rgba(255,255,255,0.06); }
+  .prog-fill { background: linear-gradient(90deg, var(--amber), var(--cyan)); transition: width 0.4s ease; }
+
+  /* Marker for COVID */
+  .covid-marker {
+    background: linear-gradient(180deg, transparent, var(--cyan));
+    width: 1px;
+  }
+</style>
+</head>
+<body>
+
+<!-- =========================== SECTION 1: HERO =========================== -->
+<section id="hero" class="relative min-h-screen grid-bg overflow-hidden">
+  <div class="absolute inset-0 pointer-events-none" style="background: radial-gradient(ellipse at center, rgba(0,229,255,0.08), transparent 60%);"></div>
+
+  <div class="relative max-w-5xl mx-auto px-6 pt-16 pb-8 sm:pt-24">
+    <div class="flex items-center gap-2 text-xs font-mono uppercase tracking-[0.25em] text-[color:var(--dim)] mb-8">
+      <span class="w-2 h-2 rounded-full bg-[color:var(--cyan)] pulse-dot"></span>
+      <span>Awareness Dashboard · v1.0</span>
+    </div>
+
+    <h1 class="text-5xl sm:text-7xl md:text-8xl leading-[0.95] tracking-tight">
+      <span class="font-serif italic text-[color:var(--amber)] text-glow-amber">DC</span>
+      <span class="text-[color:var(--dim)] font-light">&nbsp;&gt;&nbsp;</span>
+      <span class="font-serif italic text-[color:var(--cyan)] text-glow-cyan">AC</span>
+      <br />
+      <span class="text-2xl sm:text-3xl md:text-4xl font-light text-[color:var(--white)] block mt-4 leading-snug">
+        The electric theory of reality.
+      </span>
+    </h1>
+
+    <p class="mt-8 max-w-2xl text-lg sm:text-xl text-[color:var(--dim)] leading-relaxed">
+      Edison's <span class="text-[color:var(--amber)]">direct current</span> ruled the first decade of electricity.
+      Then Tesla's <span class="text-[color:var(--cyan)]">alternating current</span> took over—and never gave it back.
+      <br/><br/>
+      The same reversal is now playing in human consciousness.
+      And <span class="italic text-white">COVID</span> was the moment the wave broke open.
+    </p>
+  </div>
+
+  <!-- Hero wave visualization -->
+  <div class="relative max-w-6xl mx-auto px-6 mt-6">
+    <canvas id="heroWave" class="w-full" style="height: 280px; display:block;"></canvas>
+    <div class="absolute inset-x-6 -bottom-2 flex justify-between text-[10px] font-mono uppercase tracking-widest text-[color:var(--dim)]">
+      <span>1880 · DC era</span>
+      <span class="text-[color:var(--cyan)]">2020 · inflection</span>
+      <span>2080 · AC future</span>
+    </div>
+  </div>
+
+  <div class="relative max-w-5xl mx-auto px-6 mt-16 pb-24 flex flex-col sm:flex-row gap-4 items-start sm:items-center">
+    <button onclick="goTo('theory')" class="cta px-7 py-4 rounded-full text-base">Enter the frequency →</button>
+    <button onclick="goTo('quiz')" class="px-7 py-4 rounded-full text-base border border-[color:var(--line)] hover:border-[color:var(--cyan)] transition">Skip to my resonance</button>
+  </div>
+</section>
+
+<!-- =========================== SECTION 2: THE THEORY =========================== -->
+<section id="theory" class="relative py-24 sm:py-32 border-t border-[color:var(--line)]">
+  <div class="max-w-4xl mx-auto px-6">
+
+    <div class="reveal">
+      <div class="text-xs font-mono uppercase tracking-[0.25em] text-[color:var(--dim)] mb-4">§ 01 — The history</div>
+      <h2 class="font-serif text-4xl sm:text-6xl italic leading-tight mb-6">
+        The war of the currents was a war over <span class="text-[color:var(--cyan)]">how reality moves</span>.
+      </h2>
+    </div>
+
+    <div class="grid sm:grid-cols-2 gap-6 mt-16">
+      <!-- DC card -->
+      <div class="reveal p-8 rounded-2xl border border-[color:var(--line)] bg-[color:var(--bg-card)]">
+        <div class="flex items-baseline gap-3 mb-4">
+          <span class="font-serif italic text-5xl text-[color:var(--amber)] text-glow-amber">DC</span>
+          <span class="font-mono text-xs uppercase tracking-widest text-[color:var(--dim)]">1881 · Edison</span>
+        </div>
+        <p class="text-[color:var(--dim)] leading-relaxed">
+          Direct current. <span class="text-white">One direction. Steady. Heavy. Local.</span> Travels short distances, dies fast, can't transform itself.
+        </p>
+        <div class="mt-6">
+          <canvas class="mini-wave" data-mode="dc" width="320" height="80" style="width:100%;height:80px;"></canvas>
+        </div>
+        <p class="mt-6 text-sm text-[color:var(--dim)]">
+          A flat line of will. The dark, dense, unmoving consciousness. The state that doesn't oscillate, doesn't transform, doesn't reach.
+        </p>
+      </div>
+
+      <!-- AC card -->
+      <div class="reveal p-8 rounded-2xl border border-[color:var(--cyan)] bg-[color:var(--bg-card)] glow-cyan">
+        <div class="flex items-baseline gap-3 mb-4">
+          <span class="font-serif italic text-5xl text-[color:var(--cyan)] text-glow-cyan">AC</span>
+          <span class="font-mono text-xs uppercase tracking-widest text-[color:var(--dim)]">1893 · Tesla</span>
+        </div>
+        <p class="text-[color:var(--dim)] leading-relaxed">
+          Alternating current. <span class="text-white">Oscillates. Travels far. Transforms across coils.</span> A wave that rises and falls and rises again—and that's how it moves the world.
+        </p>
+        <div class="mt-6">
+          <canvas class="mini-wave" data-mode="ac" width="320" height="80" style="width:100%;height:80px;"></canvas>
+        </div>
+        <p class="mt-6 text-sm text-[color:var(--dim)]">
+          The wave. The light. The consciousness that breathes, contracts, expands, transmits. Movement is what makes it carry.
+        </p>
+      </div>
+    </div>
+
+    <div class="reveal mt-24">
+      <div class="text-xs font-mono uppercase tracking-[0.25em] text-[color:var(--dim)] mb-4">§ 02 — The reversal</div>
+      <h2 class="font-serif text-4xl sm:text-6xl italic leading-tight mb-8">
+        For about a decade, DC ran the world. <br/>
+        Then AC took over <span class="text-[color:var(--cyan)]">and never gave it back</span>.
+      </h2>
+      <p class="text-lg text-[color:var(--dim)] leading-relaxed max-w-3xl">
+        The exact same pattern is now playing in human consciousness. The dark, static, separated mode—the <span class="text-[color:var(--amber)]">DC mode</span>—has been the default operating system for centuries. Now we are watching it lose ground, slowly at first, then all at once, to a frequency that <span class="text-[color:var(--cyan)]">oscillates</span>—moves between contraction and expansion, individual and collective, suffering and transcendence.
+      </p>
+      <p class="mt-6 text-lg text-[color:var(--dim)] leading-relaxed max-w-3xl">
+        The light isn't replacing the dark. It's <span class="italic text-white">transforming through it</span>. That's what alternating means.
+      </p>
+    </div>
+
+  </div>
+</section>
+
+<!-- =========================== SECTION 3: THE COVID INFLECTION =========================== -->
+<section id="covid" class="relative py-24 sm:py-32 border-t border-[color:var(--line)] grid-bg">
+  <div class="absolute inset-0 pointer-events-none" style="background: radial-gradient(ellipse at 50% 50%, rgba(0,229,255,0.06), transparent 60%);"></div>
+
+  <div class="relative max-w-5xl mx-auto px-6">
+
+    <div class="reveal">
+      <div class="text-xs font-mono uppercase tracking-[0.25em] text-[color:var(--dim)] mb-4">§ 03 — The inflection</div>
+      <h2 class="font-serif text-4xl sm:text-6xl italic leading-tight mb-8">
+        2020 was when the wave <br/> <span class="text-[color:var(--cyan)]">stopped being subtle</span>.
+      </h2>
+    </div>
+
+    <!-- Zoomed wave: 2015-2035 with marker -->
+    <div class="reveal relative mt-12 rounded-2xl border border-[color:var(--line)] bg-[color:var(--bg-card)] p-6">
+      <div class="flex items-start justify-between flex-wrap gap-4 mb-4">
+        <div>
+          <div class="font-mono text-xs uppercase tracking-widest text-[color:var(--dim)]">Rate of awakening</div>
+          <div class="font-serif italic text-2xl">acceleration field · 2015 → 2035</div>
+        </div>
+        <div class="text-right">
+          <div class="font-mono text-xs uppercase tracking-widest text-[color:var(--dim)]">post-2020 slope</div>
+          <div class="font-mono text-2xl text-[color:var(--cyan)]">+417%</div>
+        </div>
+      </div>
+      <canvas id="covidWave" class="w-full" style="height: 240px; display:block;"></canvas>
+      <p class="font-mono text-[10px] uppercase tracking-widest text-[color:var(--dim)] mt-3">
+        Modeled curve. Light coefficient is a proxy for human consciousness shift, not measured directly.
+      </p>
+    </div>
+
+    <div class="reveal mt-16">
+      <h3 class="font-serif text-3xl sm:text-4xl italic leading-snug max-w-3xl">
+        Why does adversity unlock the light?
+      </h3>
+      <div class="mt-8 grid sm:grid-cols-2 gap-8">
+        <p class="text-[color:var(--dim)] leading-relaxed">
+          Because alternation requires <span class="text-white">a phase change</span>. AC literally cannot work without crossing zero. The downstroke is part of the upstroke. The dark is part of the light.
+        </p>
+        <p class="text-[color:var(--dim)] leading-relaxed">
+          When the species hits a synchronized hardship—a pandemic, a war, a planetary breakdown—we cross zero <span class="text-white">together</span>. And on the other side of zero, the amplitude is always larger.
+        </p>
+      </div>
+    </div>
+
+    <!-- Founder analogy -->
+    <div class="reveal mt-16 p-8 sm:p-10 rounded-2xl border border-[color:var(--line)] bg-gradient-to-br from-[#0E0E18] to-[#0A0A12]">
+      <div class="font-mono text-xs uppercase tracking-[0.25em] text-[color:var(--cyan)] mb-4">The founder principle</div>
+      <p class="font-serif italic text-2xl sm:text-3xl leading-tight">
+        "The startup runs on cruise control until the founder sees water in the hull. <br/>
+        Then he codes through the night. <br/>
+        Then the team stops checking the clock. <br/>
+        Then the impossible ships in a week."
+      </p>
+      <p class="mt-6 text-[color:var(--dim)] leading-relaxed max-w-2xl">
+        The survival instinct of creation and creator is the same instinct. It only activates at the edge. The harder things get, the more the species and the source remember they are the same circuit.
+      </p>
+    </div>
+
+  </div>
+</section>
+
+<!-- =========================== SECTION 4: PERSONAL RESONANCE QUIZ =========================== -->
+<section id="quiz" class="relative py-24 sm:py-32 border-t border-[color:var(--line)]">
+  <div class="max-w-2xl mx-auto px-6">
+
+    <div class="text-center mb-12">
+      <div class="text-xs font-mono uppercase tracking-[0.25em] text-[color:var(--dim)] mb-4">§ 04 — Your resonance</div>
+      <h2 class="font-serif text-4xl sm:text-5xl italic leading-tight">Where on the wave <br/> are you living?</h2>
+      <p class="mt-4 text-[color:var(--dim)]">5 questions. ~40 seconds. No data stored.</p>
+    </div>
+
+    <!-- Progress -->
+    <div class="prog-track h-1 rounded-full overflow-hidden mb-10">
+      <div id="progFill" class="prog-fill h-full" style="width:0%"></div>
+    </div>
+
+    <!-- Questions container -->
+    <div id="quizContainer"></div>
+
+    <!-- Submit -->
+    <div id="submitArea" class="hidden mt-6 text-center">
+      <button id="submitBtn" class="cta px-8 py-4 rounded-full text-base">Calculate my resonance →</button>
+    </div>
+  </div>
+</section>
+
+<!-- =========================== SECTION 5: LOADING + REVEAL =========================== -->
+<section id="loadingScreen" class="hidden fixed inset-0 z-40 bg-[color:var(--bg)] flex flex-col items-center justify-center">
+  <div class="ring mb-8"></div>
+  <div id="loadingText" class="font-mono text-sm uppercase tracking-[0.25em] text-[color:var(--dim)]">Calibrating phase...</div>
+</section>
+
+<section id="reveal" class="hidden relative py-24 sm:py-32 border-t border-[color:var(--line)] grid-bg">
+  <div class="absolute inset-0 pointer-events-none" style="background: radial-gradient(ellipse at 50% 30%, rgba(0,229,255,0.1), transparent 60%);"></div>
+
+  <div class="relative max-w-3xl mx-auto px-6">
+    <div class="text-center">
+      <div class="text-xs font-mono uppercase tracking-[0.25em] text-[color:var(--cyan)] mb-4">Your reading</div>
+      <div id="archetypeLabel" class="font-mono text-xs uppercase tracking-[0.25em] text-[color:var(--dim)]">— Archetype —</div>
+      <h2 id="archetypeName" class="font-serif italic text-6xl sm:text-8xl leading-none my-6 text-glow-cyan text-[color:var(--cyan)]">The Conductor</h2>
+      <p id="archetypeTagline" class="text-xl sm:text-2xl text-[color:var(--white)] max-w-xl mx-auto leading-snug">Plugged in. Transmitting. The light moves through you because you don't resist it.</p>
+    </div>
+
+    <!-- Stats grid -->
+    <div class="grid grid-cols-3 gap-3 sm:gap-6 mt-12">
+      <div class="rounded-2xl border border-[color:var(--line)] bg-[color:var(--bg-card)] p-5">
+        <div class="font-mono text-[10px] uppercase tracking-widest text-[color:var(--dim)] mb-2">Light resonance</div>
+        <div id="lightScore" class="font-serif italic text-4xl sm:text-5xl text-[color:var(--cyan)]">87<span class="text-2xl">%</span></div>
+      </div>
+      <div class="rounded-2xl border border-[color:var(--line)] bg-[color:var(--bg-card)] p-5">
+        <div class="font-mono text-[10px] uppercase tracking-widest text-[color:var(--dim)] mb-2">Frequency</div>
+        <div id="frequencyVal" class="font-serif italic text-4xl sm:text-5xl">60<span class="text-2xl">Hz</span></div>
+      </div>
+      <div class="rounded-2xl border border-[color:var(--line)] bg-[color:var(--bg-card)] p-5">
+        <div class="font-mono text-[10px] uppercase tracking-widest text-[color:var(--dim)] mb-2">Phase</div>
+        <div id="phaseVal" class="font-serif italic text-4xl sm:text-5xl">Rising</div>
+      </div>
+    </div>
+
+    <!-- Personal wave -->
+    <div class="mt-10 rounded-2xl border border-[color:var(--line)] bg-[color:var(--bg-card)] p-6">
+      <div class="font-mono text-[10px] uppercase tracking-widest text-[color:var(--dim)] mb-3">Your waveform</div>
+      <canvas id="personalWave" class="w-full" style="height:140px;display:block;"></canvas>
+    </div>
+
+    <!-- What this means -->
+    <div class="mt-10 p-8 rounded-2xl border border-[color:var(--line)] bg-[color:var(--bg-card)]">
+      <div class="font-mono text-xs uppercase tracking-[0.25em] text-[color:var(--cyan)] mb-4">What this means</div>
+      <p id="resultMeaning" class="text-lg text-[color:var(--white)] leading-relaxed"></p>
+    </div>
+
+    <!-- Share block -->
+    <div class="mt-12">
+      <div class="font-mono text-xs uppercase tracking-[0.25em] text-[color:var(--dim)] mb-4 text-center">Share your resonance</div>
+      <div class="flex flex-col sm:flex-row gap-3 justify-center">
+        <button onclick="downloadCard()" class="cta px-6 py-3 rounded-full text-sm">⬇ Download share card</button>
+        <button onclick="shareNative()" class="px-6 py-3 rounded-full text-sm border border-[color:var(--line)] hover:border-[color:var(--cyan)] transition">↗ Share to X / IG</button>
+        <button onclick="copyText()" class="px-6 py-3 rounded-full text-sm border border-[color:var(--line)] hover:border-[color:var(--cyan)] transition">⧉ Copy caption</button>
+      </div>
+      <div id="copyToast" class="text-center mt-4 text-xs font-mono uppercase tracking-widest text-[color:var(--cyan)] opacity-0 transition-opacity">Copied to clipboard</div>
+    </div>
+
+    <div class="mt-16 text-center">
+      <button onclick="retakeQuiz()" class="text-sm text-[color:var(--dim)] hover:text-white transition underline underline-offset-4">↺ Take it again</button>
+    </div>
+  </div>
+</section>
+
+<footer class="border-t border-[color:var(--line)] py-12 text-center">
+  <p class="font-serif italic text-[color:var(--dim)]">The wave is rising. You are the conductor.</p>
+  <p class="font-mono text-[10px] uppercase tracking-widest text-[color:var(--dim)] mt-3">An awareness dashboard · No data stored · Built for screenshotting</p>
+</footer>
+
+<!-- ============ OFFSCREEN SHARE CARD (4:5 — 1080×1350) ============ -->
+<div id="shareCard" class="offscreen" style="width:1080px;height:1350px;background:#07070C;color:#F2F2F5;font-family:'Space Grotesk',sans-serif;display:flex;flex-direction:column;justify-content:space-between;padding:80px 70px;box-sizing:border-box;position:absolute;left:-10000px;">
+  <!-- top: brand -->
+  <div style="display:flex;justify-content:space-between;align-items:center;">
+    <div style="display:flex;align-items:center;gap:14px;">
+      <div style="width:12px;height:12px;border-radius:50%;background:#00E5FF;box-shadow:0 0 30px rgba(0,229,255,0.7);"></div>
+      <div style="font-family:'JetBrains Mono',monospace;font-size:18px;text-transform:uppercase;letter-spacing:0.25em;color:#6E6E80;">AC &gt; DC</div>
+    </div>
+    <div style="font-family:'JetBrains Mono',monospace;font-size:14px;color:#6E6E80;letter-spacing:0.2em;text-transform:uppercase;">Awareness · v1</div>
+  </div>
+
+  <!-- center: archetype -->
+  <div>
+    <div style="font-family:'JetBrains Mono',monospace;font-size:18px;color:#6E6E80;letter-spacing:0.25em;text-transform:uppercase;margin-bottom:24px;">I am the</div>
+    <div id="cardArchetype" style="font-family:'Instrument Serif',serif;font-style:italic;font-size:148px;line-height:0.95;color:#00E5FF;text-shadow:0 0 50px rgba(0,229,255,0.5);margin-bottom:30px;letter-spacing:-0.02em;">The Conductor</div>
+    <div id="cardTagline" style="font-size:32px;line-height:1.3;color:#F2F2F5;font-weight:400;max-width:880px;">Plugged in. Transmitting. The light moves through you because you don't resist it.</div>
+  </div>
+
+  <!-- mid: waveform sketch -->
+  <div style="height:140px;">
+    <canvas id="cardWave" width="940" height="140" style="width:100%;height:140px;"></canvas>
+  </div>
+
+  <!-- bottom: stats -->
+  <div>
+    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-bottom:48px;">
+      <div style="border:1px solid #1A1A28;border-radius:20px;padding:28px;">
+        <div style="font-family:'JetBrains Mono',monospace;font-size:14px;color:#6E6E80;letter-spacing:0.2em;text-transform:uppercase;margin-bottom:14px;">Light resonance</div>
+        <div id="cardLight" style="font-family:'Instrument Serif',serif;font-style:italic;font-size:78px;color:#00E5FF;line-height:1;">87%</div>
+      </div>
+      <div style="border:1px solid #1A1A28;border-radius:20px;padding:28px;">
+        <div style="font-family:'JetBrains Mono',monospace;font-size:14px;color:#6E6E80;letter-spacing:0.2em;text-transform:uppercase;margin-bottom:14px;">Frequency</div>
+        <div id="cardFreq" style="font-family:'Instrument Serif',serif;font-style:italic;font-size:78px;color:#F2F2F5;line-height:1;">60Hz</div>
+      </div>
+      <div style="border:1px solid #1A1A28;border-radius:20px;padding:28px;">
+        <div style="font-family:'JetBrains Mono',monospace;font-size:14px;color:#6E6E80;letter-spacing:0.2em;text-transform:uppercase;margin-bottom:14px;">Phase</div>
+        <div id="cardPhase" style="font-family:'Instrument Serif',serif;font-style:italic;font-size:78px;color:#F2F2F5;line-height:1;">Rising</div>
+      </div>
+    </div>
+    <div style="display:flex;justify-content:space-between;align-items:flex-end;border-top:1px solid #1A1A28;padding-top:32px;">
+      <div style="font-family:'Instrument Serif',serif;font-style:italic;font-size:30px;color:#6E6E80;max-width:600px;line-height:1.3;">The light is winning. <br/>The wave is rising.</div>
+      <div style="text-align:right;">
+        <div style="font-family:'JetBrains Mono',monospace;font-size:14px;color:#6E6E80;letter-spacing:0.2em;text-transform:uppercase;">Find your resonance</div>
+        <div style="font-family:'JetBrains Mono',monospace;font-size:18px;color:#F2F2F5;margin-top:6px;">ac-vs-dc · awareness</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ============ JS ============ -->
+<script>
+/* ---------- Wave math: how much "light" exists at year y ---------- */
+function lightAmplitude(year) {
+  // baseline + slow growth before 2020, accelerating after
+  if (year < 1880) return 0.06;
+  if (year < 1920) return 0.06 + ((year - 1880) / 40) * 0.10;        // 0.06 → 0.16
+  if (year < 2020) return 0.16 + ((year - 1920) / 100) * 0.22;       // 0.16 → 0.38
+  const t = (year - 2020) / 60;                                       // 0 → 1
+  return 0.38 + t * 0.30 + Math.pow(t, 1.8) * 0.35;                  // 0.38 → ~1.03
+}
+
+function frequencyAt(year) {
+  if (year < 1900) return 0.8;
+  if (year < 2020) return 0.8 + ((year - 1900) / 120) * 3.2;          // 0.8 → 4
+  return 4 + Math.pow((year - 2020) / 60, 1.2) * 8;                   // 4 → ~12
+}
+
+/* color interp amber → cyan along year */
+function colorAt(year) {
+  const t = Math.max(0, Math.min(1, (year - 1880) / 200));
+  // amber #FFB347 → cyan #00E5FF
+  const r = Math.round(255 + (0 - 255) * t);
+  const g = Math.round(179 + (229 - 179) * t);
+  const b = Math.round(71 + (255 - 71) * t);
+  return `rgb(${r},${g},${b})`;
+}
+
+/* ---------- Hero wave (1880 → 2080) ---------- */
+function drawHeroWave() {
+  const c = document.getElementById('heroWave');
+  if (!c) return;
+  const dpr = window.devicePixelRatio || 1;
+  const W = c.clientWidth, H = c.clientHeight || 280;
+  c.width = W * dpr; c.height = H * dpr;
+  const ctx = c.getContext('2d');
+  ctx.scale(dpr, dpr);
+  ctx.clearRect(0, 0, W, H);
+
+  const yearStart = 1880, yearEnd = 2080;
+  const midY = H / 2;
+  const phase = (performance.now() / 600);
+
+  // background COVID marker
+  const covidX = ((2020 - yearStart) / (yearEnd - yearStart)) * W;
+  const grad = ctx.createLinearGradient(covidX, 0, covidX, H);
+  grad.addColorStop(0, 'rgba(0,229,255,0)');
+  grad.addColorStop(0.5, 'rgba(0,229,255,0.5)');
+  grad.addColorStop(1, 'rgba(0,229,255,0)');
+  ctx.strokeStyle = grad; ctx.lineWidth = 1;
+  ctx.beginPath(); ctx.moveTo(covidX, 0); ctx.lineTo(covidX, H); ctx.stroke();
+
+  // tick: year label dot pulse
+  ctx.fillStyle = 'rgba(0,229,255,0.9)';
+  ctx.beginPath();
+  ctx.arc(covidX, midY, 4 + 2 * Math.sin(performance.now() / 300), 0, Math.PI * 2);
+  ctx.fill();
+
+  // Wave: draw as glow + line
+  for (let pass = 0; pass < 2; pass++) {
+    ctx.beginPath();
+    for (let x = 0; x <= W; x += 1) {
+      const year = yearStart + (x / W) * (yearEnd - yearStart);
+      const amp = lightAmplitude(year) * (H * 0.42);
+      const freq = frequencyAt(year);
+      const y = midY + amp * Math.sin((x / W) * freq * Math.PI * 2 + phase);
+      if (x === 0) ctx.moveTo(x, y);
+      else ctx.lineTo(x, y);
+    }
+    if (pass === 0) {
+      // glow pass
+      ctx.lineWidth = 8;
+      ctx.strokeStyle = 'rgba(0,229,255,0.15)';
+      ctx.stroke();
+    } else {
+      // crisp pass with gradient
+      const g = ctx.createLinearGradient(0, 0, W, 0);
+      g.addColorStop(0, '#FFB347');
+      g.addColorStop(0.6, '#FFB347');
+      g.addColorStop(0.7, '#FFFFFF');
+      g.addColorStop(1, '#00E5FF');
+      ctx.lineWidth = 1.6;
+      ctx.strokeStyle = g;
+      ctx.stroke();
+    }
+  }
+}
+
+/* ---------- Mini waves (DC flat, AC clean sine) ---------- */
+function drawMiniWaves() {
+  document.querySelectorAll('.mini-wave').forEach(c => {
+    const dpr = window.devicePixelRatio || 1;
+    const W = c.clientWidth, H = c.clientHeight;
+    c.width = W * dpr; c.height = H * dpr;
+    const ctx = c.getContext('2d');
+    ctx.scale(dpr, dpr);
+    ctx.clearRect(0, 0, W, H);
+
+    const mid = H / 2;
+    const phase = (performance.now() / 500);
+
+    if (c.dataset.mode === 'dc') {
+      // small ripple barely visible
+      ctx.strokeStyle = '#FFB347';
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      for (let x = 0; x <= W; x += 2) {
+        const y = mid + 2 * Math.sin(x / 8 + phase);
+        if (x === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+      }
+      ctx.stroke();
+    } else {
+      // clean AC wave
+      ctx.lineWidth = 6;
+      ctx.strokeStyle = 'rgba(0,229,255,0.18)';
+      ctx.beginPath();
+      for (let x = 0; x <= W; x += 1) {
+        const y = mid + (H * 0.32) * Math.sin((x / W) * 6 * Math.PI + phase);
+        if (x === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+      }
+      ctx.stroke();
+
+      ctx.lineWidth = 2;
+      ctx.strokeStyle = '#00E5FF';
+      ctx.beginPath();
+      for (let x = 0; x <= W; x += 1) {
+        const y = mid + (H * 0.32) * Math.sin((x / W) * 6 * Math.PI + phase);
+        if (x === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+      }
+      ctx.stroke();
+    }
+  });
+}
+
+/* ---------- COVID zoom wave (2015 → 2035) ---------- */
+function drawCovidWave() {
+  const c = document.getElementById('covidWave');
+  if (!c) return;
+  const dpr = window.devicePixelRatio || 1;
+  const W = c.clientWidth, H = c.clientHeight || 240;
+  c.width = W * dpr; c.height = H * dpr;
+  const ctx = c.getContext('2d');
+  ctx.scale(dpr, dpr);
+  ctx.clearRect(0, 0, W, H);
+
+  const yStart = 2015, yEnd = 2035;
+  const midY = H * 0.65;
+  const phase = (performance.now() / 500);
+
+  // gridlines
+  ctx.strokeStyle = 'rgba(255,255,255,0.04)';
+  ctx.lineWidth = 1;
+  for (let i = 0; i <= 5; i++) {
+    const y = (H / 5) * i;
+    ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(W, y); ctx.stroke();
+  }
+
+  // COVID vertical line
+  const covidX = ((2020 - yStart) / (yEnd - yStart)) * W;
+  ctx.strokeStyle = 'rgba(0,229,255,0.5)';
+  ctx.lineWidth = 1;
+  ctx.setLineDash([4, 4]);
+  ctx.beginPath(); ctx.moveTo(covidX, 0); ctx.lineTo(covidX, H); ctx.stroke();
+  ctx.setLineDash([]);
+  ctx.fillStyle = 'rgba(0,229,255,1)';
+  ctx.font = "10px 'JetBrains Mono', monospace";
+  ctx.fillText('COVID · 2020', covidX + 8, 16);
+
+  // envelope (light coefficient curve)
+  ctx.fillStyle = 'rgba(0,229,255,0.08)';
+  ctx.beginPath();
+  ctx.moveTo(0, midY);
+  for (let x = 0; x <= W; x += 1) {
+    const year = yStart + (x / W) * (yEnd - yStart);
+    const env = lightAmplitude(year) * H * 0.55;
+    ctx.lineTo(x, midY - env);
+  }
+  for (let x = W; x >= 0; x -= 1) {
+    const year = yStart + (x / W) * (yEnd - yStart);
+    const env = lightAmplitude(year) * H * 0.55;
+    ctx.lineTo(x, midY + env * 0.4);
+  }
+  ctx.closePath(); ctx.fill();
+
+  // wave inside envelope
+  ctx.lineWidth = 2;
+  const grad = ctx.createLinearGradient(0, 0, W, 0);
+  grad.addColorStop(0, '#FFB347');
+  grad.addColorStop(0.25, '#FFFFFF');
+  grad.addColorStop(1, '#00E5FF');
+  ctx.strokeStyle = grad;
+  ctx.beginPath();
+  for (let x = 0; x <= W; x += 1) {
+    const year = yStart + (x / W) * (yEnd - yStart);
+    const amp = lightAmplitude(year) * H * 0.55;
+    const freq = frequencyAt(year) * 0.7;
+    const y = midY + amp * Math.sin((x / W) * freq * Math.PI * 2 + phase);
+    if (x === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+  }
+  ctx.stroke();
+}
+
+/* ---------- animation loop ---------- */
+function loop() {
+  drawHeroWave();
+  drawMiniWaves();
+  drawCovidWave();
+  if (revealVisible) drawPersonalWave();
+  requestAnimationFrame(loop);
+}
+
+/* ---------- reveal-on-scroll ---------- */
+const io = new IntersectionObserver((entries) => {
+  entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('in'); });
+}, { threshold: 0.15 });
+document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+/* ---------- nav ---------- */
+function goTo(id) {
+  document.getElementById(id).scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
+/* ---------- QUIZ ---------- */
+const QUESTIONS = [
+  {
+    q: "Since 2020, life has felt...",
+    opts: [
+      { t: "More chaotic, less anchored",      v: 35 },
+      { t: "More aware, but also more raw",    v: 65 },
+      { t: "Wider somehow — like a new layer", v: 85 },
+      { t: "Same shape, just turned up louder",v: 50 }
+    ]
+  },
+  {
+    q: "When hardship hits, your first move is to...",
+    opts: [
+      { t: "Pull inward. Withstand it alone",      v: 30 },
+      { t: "Push through with willpower",         v: 50 },
+      { t: "Reach out — name it, share it",       v: 80 },
+      { t: "Look for what it's trying to teach",  v: 90 }
+    ]
+  },
+  {
+    q: "Your sense of being part of something larger...",
+    opts: [
+      { t: "Feels distant most of the time",   v: 25 },
+      { t: "Comes and goes",                    v: 55 },
+      { t: "Has deepened in the last few years",v: 85 },
+      { t: "Is the operating context now",      v: 95 }
+    ]
+  },
+  {
+    q: "The future, when you actually feel into it, is...",
+    opts: [
+      { t: "Mostly darker than now",        v: 25 },
+      { t: "I genuinely can't tell",        v: 50 },
+      { t: "Hard, but somehow lighter",     v: 80 },
+      { t: "A different species of bright", v: 95 }
+    ]
+  },
+  {
+    q: "Your 'light' comes alive most when...",
+    opts: [
+      { t: "Alone, in stillness",                v: 70 },
+      { t: "In nature, away from systems",        v: 75 },
+      { t: "In real conversation with someone",   v: 85 },
+      { t: "When everything is on fire and people need you", v: 95 }
+    ]
+  }
+];
+
+const state = {
+  answers: new Array(QUESTIONS.length).fill(null),
+  score: 0,
+  archetype: null
+};
+
+function renderQuiz() {
+  const c = document.getElementById('quizContainer');
+  c.innerHTML = '';
+  QUESTIONS.forEach((q, qi) => {
+    const block = document.createElement('div');
+    block.className = 'mb-10';
+    block.innerHTML = `
+      <div class="font-mono text-xs uppercase tracking-widest text-[color:var(--dim)] mb-3">Q${qi+1} of ${QUESTIONS.length}</div>
+      <div class="font-serif italic text-2xl sm:text-3xl mb-5 leading-snug">${q.q}</div>
+      <div class="grid sm:grid-cols-2 gap-3">
+        ${q.opts.map((o, oi) => `
+          <button data-q="${qi}" data-o="${oi}" data-v="${o.v}" class="opt rounded-xl p-4 text-left text-base leading-snug">
+            ${o.t}
+          </button>
+        `).join('')}
+      </div>
+    `;
+    c.appendChild(block);
+  });
+  c.querySelectorAll('button.opt').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const qi = +btn.dataset.q, oi = +btn.dataset.o, v = +btn.dataset.v;
+      state.answers[qi] = { oi, v };
+      // mark selected within this question
+      c.querySelectorAll(`button[data-q="${qi}"]`).forEach(b => b.classList.remove('sel'));
+      btn.classList.add('sel');
+      updateProgress();
+    });
+  });
+}
+
+function updateProgress() {
+  const done = state.answers.filter(a => a !== null).length;
+  const pct = (done / QUESTIONS.length) * 100;
+  document.getElementById('progFill').style.width = pct + '%';
+  if (done === QUESTIONS.length) {
+    document.getElementById('submitArea').classList.remove('hidden');
+  }
+}
+
+document.getElementById('submitBtn').addEventListener('click', submitQuiz);
+
+/* ---------- Submit + reveal ---------- */
+const ARCHETYPES = [
+  {
+    name: "The Filament",
+    threshold: 0,
+    tagline: "You burn alone, but you burn bright. The DC era's last great gift — concentrated, individual, intense.",
+    meaning: "You generate light from solitude. The collective wave is rising, but your power source is internal. The next phase is gentle: stay lit, but let the current move through you, not just inside you. The wave is built for plug-ins, not batteries.",
+    phase: "Holding",
+    freq: 32
+  },
+  {
+    name: "The Capacitor",
+    threshold: 50,
+    tagline: "You absorb. You hold. You release when it matters. Stored light, waiting for the circuit.",
+    meaning: "You are not the spark and you are not the wire — you are the reservoir. The last few years compressed energy into you that hasn't fully discharged yet. When the moment calls, what comes out of you will be disproportionate to your apparent size. Trust the timing of the release.",
+    phase: "Charging",
+    freq: 48
+  },
+  {
+    name: "The Transformer",
+    threshold: 65,
+    tagline: "Adversity flows in. Insight flows out. You convert pain into a usable current.",
+    meaning: "You are the coil where the dark passes through and comes out as light. Every hardship of the last five years was input voltage. You step it down to something other people can actually use. That is rare. The founder analogy is literal for you — when the ship leaks, you become the engine.",
+    phase: "Converting",
+    freq: 60
+  },
+  {
+    name: "The Conductor",
+    threshold: 78,
+    tagline: "Plugged in. Transmitting. The light moves through you because you don't resist it.",
+    meaning: "You are not the source of the wave; you are how it travels. People around you wake up not because of what you say but because of the frequency you carry into the room. The acceleration since 2020 made you more transparent, not more loud. Stay open. Stay clean. You are wiring.",
+    phase: "Rising",
+    freq: 72
+  },
+  {
+    name: "The Generator",
+    threshold: 90,
+    tagline: "You don't just ride the wave. You make more of it. The light starts in your hands.",
+    meaning: "You are operating ahead of the curve. The species is climbing the post-2020 slope; you are already at the top of it, looking back, building the next infrastructure. Your job is no longer to wake up — your job is to make wakeful things: people, projects, communities, currents. Build for the version of humanity that exists in 2035, not the one that exists now.",
+    phase: "Generating",
+    freq: 88
+  }
+];
+
+function calcResult() {
+  // Average score from answers
+  const vals = state.answers.map(a => a ? a.v : 0);
+  const avg = vals.reduce((s, v) => s + v, 0) / vals.length;
+  // Small noise for organic feel
+  const score = Math.round(avg);
+  // Find archetype
+  let a = ARCHETYPES[0];
+  for (const arc of ARCHETYPES) { if (score >= arc.threshold) a = arc; }
+  return { score, archetype: a };
+}
+
+const LOADING_LINES = [
+  "Calibrating phase...",
+  "Sampling your waveform...",
+  "Cross-referencing AC harmonics...",
+  "Locating your zero-cross...",
+  "Reading the current..."
+];
+
+function submitQuiz() {
+  const screen = document.getElementById('loadingScreen');
+  const textEl = document.getElementById('loadingText');
+  screen.classList.remove('hidden');
+  let i = 0;
+  textEl.textContent = LOADING_LINES[0];
+  const loadInt = setInterval(() => {
+    i = (i + 1) % LOADING_LINES.length;
+    textEl.textContent = LOADING_LINES[i];
+  }, 600);
+
+  // 2.6s ritual
+  setTimeout(() => {
+    clearInterval(loadInt);
+    screen.classList.add('hidden');
+    showReveal();
+  }, 2600);
+}
+
+let revealVisible = false;
+
+function showReveal() {
+  const { score, archetype } = calcResult();
+  state.score = score;
+  state.archetype = archetype;
+
+  document.getElementById('archetypeName').textContent = archetype.name;
+  document.getElementById('archetypeTagline').textContent = archetype.tagline;
+  document.getElementById('archetypeLabel').textContent = '— ' + archetype.phase.toUpperCase() + ' ARCHETYPE —';
+  document.getElementById('frequencyVal').innerHTML = archetype.freq + '<span class="text-2xl">Hz</span>';
+  document.getElementById('phaseVal').textContent = archetype.phase;
+  document.getElementById('resultMeaning').textContent = archetype.meaning;
+
+  // count-up score
+  const lightEl = document.getElementById('lightScore');
+  const t0 = performance.now();
+  const dur = 900;
+  function tick(t) {
+    const p = Math.min(1, (t - t0) / dur);
+    const eased = 1 - Math.pow(1 - p, 3);
+    const v = Math.round(score * eased);
+    lightEl.innerHTML = v + '<span class="text-2xl">%</span>';
+    if (p < 1) requestAnimationFrame(tick);
+  }
+  requestAnimationFrame(tick);
+
+  // populate share card
+  document.getElementById('cardArchetype').textContent = archetype.name;
+  document.getElementById('cardTagline').textContent = archetype.tagline;
+  document.getElementById('cardLight').textContent = score + '%';
+  document.getElementById('cardFreq').textContent = archetype.freq + 'Hz';
+  document.getElementById('cardPhase').textContent = archetype.phase;
+  drawCardWave();
+
+  revealVisible = true;
+  document.getElementById('reveal').classList.remove('hidden');
+  setTimeout(() => goTo('reveal'), 50);
+}
+
+/* ---------- Personal waveform (in reveal section) ---------- */
+function drawPersonalWave() {
+  const c = document.getElementById('personalWave');
+  if (!c) return;
+  const dpr = window.devicePixelRatio || 1;
+  const W = c.clientWidth, H = c.clientHeight || 140;
+  c.width = W * dpr; c.height = H * dpr;
+  const ctx = c.getContext('2d');
+  ctx.scale(dpr, dpr);
+  ctx.clearRect(0, 0, W, H);
+
+  const amp = (state.score / 100) * H * 0.4;
+  const freq = state.archetype ? state.archetype.freq / 14 : 4;
+  const phase = performance.now() / 500;
+  const mid = H / 2;
+
+  // glow
+  ctx.lineWidth = 8;
+  ctx.strokeStyle = 'rgba(0,229,255,0.18)';
+  ctx.beginPath();
+  for (let x = 0; x <= W; x += 1) {
+    const y = mid + amp * Math.sin((x / W) * freq * Math.PI * 2 + phase);
+    if (x === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+  }
+  ctx.stroke();
+
+  // crisp
+  ctx.lineWidth = 2;
+  ctx.strokeStyle = '#00E5FF';
+  ctx.beginPath();
+  for (let x = 0; x <= W; x += 1) {
+    const y = mid + amp * Math.sin((x / W) * freq * Math.PI * 2 + phase);
+    if (x === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+  }
+  ctx.stroke();
+}
+
+/* Card wave - static version since it's captured */
+function drawCardWave() {
+  const c = document.getElementById('cardWave');
+  if (!c) return;
+  const W = c.width, H = c.height;
+  const ctx = c.getContext('2d');
+  ctx.clearRect(0, 0, W, H);
+
+  const amp = (state.score / 100) * H * 0.4;
+  const freq = state.archetype ? state.archetype.freq / 14 : 4;
+  const mid = H / 2;
+
+  // glow
+  ctx.lineWidth = 16;
+  ctx.strokeStyle = 'rgba(0,229,255,0.2)';
+  ctx.beginPath();
+  for (let x = 0; x <= W; x += 1) {
+    const y = mid + amp * Math.sin((x / W) * freq * Math.PI * 2);
+    if (x === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+  }
+  ctx.stroke();
+
+  // crisp
+  ctx.lineWidth = 3;
+  ctx.strokeStyle = '#00E5FF';
+  ctx.beginPath();
+  for (let x = 0; x <= W; x += 1) {
+    const y = mid + amp * Math.sin((x / W) * freq * Math.PI * 2);
+    if (x === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+  }
+  ctx.stroke();
+}
+
+/* ---------- Share ---------- */
+async function downloadCard() {
+  const node = document.getElementById('shareCard');
+  try {
+    const dataUrl = await htmlToImage.toPng(node, {
+      pixelRatio: 2,
+      width: 1080,
+      height: 1350,
+      backgroundColor: '#07070C',
+      cacheBust: true,
+      style: { transform: 'none' }
+    });
+    const link = document.createElement('a');
+    const fname = `ac-vs-dc-${(state.archetype?.name || 'result').toLowerCase().replace(/\s+/g,'-')}.png`;
+    link.download = fname;
+    link.href = dataUrl;
+    link.click();
+  } catch (err) {
+    alert("Couldn't generate the card. Try again, or screenshot the page.");
+    console.error(err);
+  }
+}
+
+function buildCaption() {
+  return `I'm a ${state.archetype?.name || 'Conductor'}.\nLight resonance: ${state.score}%.\n\nThe wave is rising. AC > DC.`;
+}
+
+async function shareNative() {
+  if (!navigator.share) { copyText(); return; }
+  try {
+    const node = document.getElementById('shareCard');
+    const dataUrl = await htmlToImage.toPng(node, { pixelRatio: 2, width: 1080, height: 1350, backgroundColor: '#07070C' });
+    const blob = await (await fetch(dataUrl)).blob();
+    const file = new File([blob], 'ac-vs-dc.png', { type: 'image/png' });
+    await navigator.share({ files: [file], text: buildCaption(), title: "AC > DC" });
+  } catch (err) {
+    copyText();
+  }
+}
+
+function copyText() {
+  navigator.clipboard.writeText(buildCaption());
+  const t = document.getElementById('copyToast');
+  t.style.opacity = '1';
+  setTimeout(() => { t.style.opacity = '0'; }, 1800);
+}
+
+function retakeQuiz() {
+  state.answers = new Array(QUESTIONS.length).fill(null);
+  state.score = 0;
+  document.getElementById('progFill').style.width = '0%';
+  document.getElementById('submitArea').classList.add('hidden');
+  renderQuiz();
+  revealVisible = false;
+  document.getElementById('reveal').classList.add('hidden');
+  goTo('quiz');
+}
+
+/* ---------- Init ---------- */
+window.addEventListener('load', () => {
+  renderQuiz();
+  loop();
+});
+window.addEventListener('resize', () => {
+  // canvas redraws automatically next frame
+});
+</script>
+
+</body>
+</html>
